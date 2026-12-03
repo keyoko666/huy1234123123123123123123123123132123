@@ -67,7 +67,7 @@
     flex:0 0 auto;
     display:flex;
     align-items:baseline;
-    justify-content:space-between;
+    justify-content:flex-end;
     gap:8px;
   }
   .brand{ display:flex; align-items:baseline; gap:5px; min-width:0; }
@@ -79,7 +79,7 @@
     font-weight:500;
     letter-spacing:.13em;
     opacity:.82;
-    white-space:nowrap;
+    white-space:nowrap;margin-right:45px;
   }
 
   .grid{
@@ -173,6 +173,7 @@
     line-height:1;
     filter: drop-shadow(0 1px 3px rgba(0,0,0,.45));
   }
+  .w-icon svg{display:block;width:calc(var(--fs) * 2.05);height:calc(var(--fs) * 2.05);}
   .w-temp{
     font-size: calc(var(--fs) * 2.55);
     font-weight:600;
@@ -236,11 +237,6 @@
 
   <div class="content">
     <header class="top">
-      <div class="brand">
-        <span class="group">26сп</span>
-        <span class="sep">·</span>
-        <span class="school">СПТ</span>
-      </div>
       <div class="date" id="date">—</div>
     </header>
 
@@ -253,7 +249,7 @@
 
       <aside class="side" aria-label="Погода и автобус">
         <div class="weather">
-          <div class="w-icon" id="wIcon">☀️</div>
+          <div class="w-icon" id="wIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.5a2 2 0 0 1 4 0v8.8a4.6 4.6 0 1 1-4 0z" stroke="#FFFFFF"/><path d="M12 9.5v6.3" stroke="#38BDF8"/><circle cx="12" cy="17.3" r="1.5" fill="#38BDF8" stroke="none"/></svg></div>
           <div class="w-temp" id="wTemp">--°</div>
         </div>
         <div class="w-meta"><span class="w-city">Сочи</span> · <span id="wDesc">погода</span></div>
@@ -286,35 +282,53 @@
   var MONTHS = ['ЯНВ', 'ФЕВ', 'МАР', 'АПР', 'МАЯ', 'ИЮН', 'ИЮЛ', 'АВГ', 'СЕН', 'ОКТ', 'НОЯ', 'ДЕК'];
 
   var WEATHER = {
-    0: ['☀️', 'ясно'],
-    1: ['🌤️', 'малообл.'],
-    2: ['⛅', 'облачно'],
-    3: ['☁️', 'пасмурно'],
-    45: ['🌫️', 'туман'],
-    48: ['🌫️', 'туман'],
-    51: ['🌦️', 'морось'],
-    53: ['🌦️', 'морось'],
-    55: ['🌦️', 'морось'],
-    56: ['🌧️', 'лед. морось'],
-    57: ['🌧️', 'лед. морось'],
-    61: ['🌧️', 'дождь'],
-    63: ['🌧️', 'дождь'],
-    65: ['🌧️', 'сильный дождь'],
-    66: ['🌧️', 'лед. дождь'],
-    67: ['🌧️', 'лед. дождь'],
-    71: ['🌨️', 'снег'],
-    73: ['🌨️', 'снег'],
-    75: ['🌨️', 'сильный снег'],
-    77: ['❄️', 'крупа'],
-    80: ['🌦️', 'ливень'],
-    81: ['🌦️', 'ливень'],
-    82: ['⛈️', 'сильный ливень'],
-    85: ['🌨️', 'снегопад'],
-    86: ['🌨️', 'снегопад'],
-    95: ['⛈️', 'гроза'],
-    96: ['⛈️', 'гроза, град'],
-    99: ['⛈️', 'гроза, град']
+    0: ['sun', 'ясно'],
+    1: ['partly', 'малообл.'],
+    2: ['cloud', 'облачно'],
+    3: ['overcast', 'пасмурно'],
+    45: ['fog', 'туман'],
+    48: ['fog', 'туман'],
+    51: ['drizzle', 'морось'],
+    53: ['drizzle', 'морось'],
+    55: ['drizzle', 'морось'],
+    56: ['rain', 'лед. морось'],
+    57: ['rain', 'лед. морось'],
+    61: ['rain', 'дождь'],
+    63: ['rain', 'дождь'],
+    65: ['rain', 'сильный дождь'],
+    66: ['rain', 'лед. дождь'],
+    67: ['rain', 'лед. дождь'],
+    71: ['snow', 'снег'],
+    73: ['snow', 'снег'],
+    75: ['snow', 'сильный снег'],
+    77: ['flake', 'крупа'],
+    80: ['rain', 'ливень'],
+    81: ['rain', 'ливень'],
+    82: ['storm', 'сильный ливень'],
+    85: ['snow', 'снегопад'],
+    86: ['snow', 'снегопад'],
+    95: ['storm', 'гроза'],
+    96: ['storm', 'гроза, град'],
+    99: ['storm', 'гроза, град']
   };
+
+  var ICONS = {
+    sun: '<circle cx="12" cy="12" r="4" stroke="#FFFFFF"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="#FFFFFF"/><circle cx="12" cy="12" r="1.2" fill="#38BDF8" stroke="none"/>',
+    partly: '<circle cx="7.5" cy="7.5" r="2.7" stroke="#38BDF8"/><path d="M7.5 2.2v1.6M2.2 7.5h1.6M3.8 3.8l1.1 1.1M11.2 3.8l-1.1 1.1" stroke="#38BDF8"/><path d="M18 11h-1.26A7 7 0 1 0 9 19h9a4 4 0 0 0 0-8z" stroke="#FFFFFF"/>',
+    cloud: '<path d="M18 9.5h-1.26A7.5 7.5 0 1 0 9 18.5h9a4.5 4.5 0 0 0 0-9z" stroke="#FFFFFF"/><path d="M8.5 21.5h7" stroke="#38BDF8"/>',
+    overcast: '<path d="M6.8 7.2h-.7A4.4 4.4 0 0 0 2.4 12.3" stroke="#38BDF8"/><path d="M18 10.5h-1.26A7 7 0 1 0 9 19.5h9a4.5 4.5 0 0 0 0-9z" stroke="#FFFFFF"/>',
+    fog: '<path d="M18 7.5h-1.26A7 7 0 1 0 9 15.5h9a4 4 0 0 0 0-8z" stroke="#FFFFFF"/><path d="M5 18.5h14M7.5 21.5h9" stroke="#38BDF8"/>',
+    drizzle: '<path d="M18 8.5h-1.26A7 7 0 1 0 9 16.5h9a4 4 0 0 0 0-8z" stroke="#FFFFFF"/><path d="M8 19v1.4M12 19v1.4M16 19v1.4M10 21.4v.9M14 21.4v.9" stroke="#38BDF8"/>',
+    rain: '<path d="M18 8.5h-1.26A7 7 0 1 0 9 16.5h9a4 4 0 0 0 0-8z" stroke="#FFFFFF"/><path d="M8.5 18.5l-1 2.6M12.5 18.5l-1 2.6M16.5 18.5l-1 2.6" stroke="#38BDF8"/>',
+    snow: '<path d="M18 8.5h-1.26A7 7 0 1 0 9 16.5h9a4 4 0 0 0 0-8z" stroke="#FFFFFF"/><path d="M8 18.4v2.8M6.6 19.8h2.8M12 19.4v2.8M10.6 20.8h2.8M16 18.4v2.8M14.6 19.8h2.8" stroke="#38BDF8"/>',
+    flake: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" stroke="#FFFFFF"/><path d="M12 3l-2 2M12 3l2 2M12 21l-2-2M12 21l2-2" stroke="#38BDF8"/><circle cx="12" cy="12" r="1.2" fill="#38BDF8" stroke="none"/>',
+    storm: '<path d="M18 8.5h-1.26A7 7 0 1 0 9 16.5h9a4 4 0 0 0 0-8z" stroke="#FFFFFF"/><path d="M12.6 15.8L10.2 19h2.1l-1.3 3.4 3.9-4.6h-2.2l1.7-2z" stroke="#38BDF8"/>',
+    thermo: '<path d="M10 4.5a2 2 0 0 1 4 0v8.8a4.6 4.6 0 1 1-4 0z" stroke="#FFFFFF"/><path d="M12 9.5v6.3" stroke="#38BDF8"/><circle cx="12" cy="17.3" r="1.5" fill="#38BDF8" stroke="none"/>'
+  };
+
+  function wxSvg(inner) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
 
   var params = new URLSearchParams(window.location.search);
   var demoRaw = params.get('time');
@@ -476,8 +490,8 @@
   function setWeather(temp, code) {
     var rounded = Math.round(temp);
     wTemp.textContent = (rounded > 0 ? '+' : '') + rounded + '°';
-    var info = WEATHER[code] || ['🌡️', 'погода'];
-    wIcon.textContent = info[0];
+    var info = WEATHER[code] || ['thermo', 'погода'];
+    wIcon.innerHTML = wxSvg(ICONS[info[0]] || ICONS.thermo);
     wDesc.textContent = info[1];
   }
 
